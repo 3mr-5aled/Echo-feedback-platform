@@ -32,6 +32,11 @@ function calculateStrength(password: string): StrengthLevel {
   if (/[A-Z]/.test(password)) score += 1
   if (/[^A-Za-z0-9]/.test(password)) score += 1
 
+  // Require minimum 8 characters before awarding Fair/Good/Strong
+  if (password.length < 8 && score > 1) {
+    score = 1
+  }
+
   const levels: Record<number, StrengthLevel> = {
     1: {
       score: 1,
@@ -96,9 +101,9 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
         <button
           type="button"
           onClick={togglePasswordVisibility}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer"
+          disabled={props.disabled}
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={showPassword ? "Hide password" : "Show password"}
-          tabIndex={-1}
         >
           {showPassword ? (
             <EyeOff className="size-4 shrink-0" aria-hidden="true" />

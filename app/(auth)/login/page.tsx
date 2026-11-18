@@ -1,13 +1,11 @@
-import SignForm from "@/components/auth/signform";
+import type { Metadata } from "next"
+import { LoginForm } from "@/components/auth/login-form"
 
-
-const SignInPage = () => {
-    return (
-        <div>
-            <h1>Sign In</h1>
-            <SignForm type="sign-in" />
-        </div>
-    )
+export const metadata: Metadata = {
+  title: "Sign In | Echo",
+  description: "Sign in to your Echo account to manage customer feedback and product roadmaps.",
 }
 
-export default SignInPage;
+export default function LoginPage() {
+  return <LoginForm />
+}

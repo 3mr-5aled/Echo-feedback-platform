@@ -1,9 +1,10 @@
-import { PageHeader } from "@/components/common/page-header";
+import { BoardsHub } from "@/components/boards/boards-hub"
+
+export const metadata = {
+  title: "Feedback Boards | Echo",
+  description: "Create, customize, and manage customer feedback boards and product roadmaps.",
+}
 
 export default function BoardsPage() {
-    return (
-        <div>
-            <PageHeader title="Boards" subtitle="Create and Edit your Boards" />
-        </div>
-    )
+  return <BoardsHub />
 }

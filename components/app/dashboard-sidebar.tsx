@@ -11,7 +11,11 @@ import {
   ChevronsRight,
   Columns3,
   LayoutDashboard,
+  MessageSquare,
+  Milestone,
   Settings,
+  Sparkles,
+  Users,
   X
 } from "lucide-react"
 import Link from "next/link"
@@ -27,6 +31,10 @@ export interface NavItem {
 export const DASHBOARD_NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Boards", href: "/dashboard/boards", icon: Columns3 },
+  { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
+  { label: "Roadmap", href: "/dashboard/roadmap", icon: Milestone },
+  { label: "Changelog", href: "/dashboard/changelog", icon: Sparkles },
+  { label: "Users", href: "/dashboard/users", icon: Users },
   { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ]

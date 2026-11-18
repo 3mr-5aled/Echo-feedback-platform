@@ -1,11 +1,11 @@
 import { Feedback } from "./Feedback";
 
-export type Status = "review" | "opened" | "in progress" | "closed";
+export type BoardStatus = "review" | "opened" | "in progress" | "closed";
 
-export interface Board{
+export interface Board {
     id: string;
     title: string;
-    status: Status;
+    status: BoardStatus;
     description: string;
     feedbacks: Feedback[];
 }
